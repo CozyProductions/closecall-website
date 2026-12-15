@@ -1,73 +1,30 @@
 import Image from "next/image";
-import Link from "next/link";
-import EventCard from "@/components/EventCard";
-import HomeStage from "@/components/motion/HomeStage";
-import { closecallArtists, pastEvents, upcomingEvents } from "@/data/events";
+import { INSTAGRAM } from "@/data/links";
 
-// Re-render hourly so events move from "upcoming" to "past" on their own.
-export const revalidate = 3600;
-
+// Holding page until the new site launches (expected January 2027).
+// The full homepage is in git history: commit 45e188c, src/app/page.tsx.
 export default function Homepage() {
-  const upcoming = upcomingEvents();
-  const past = pastEvents();
-  const artists = closecallArtists();
-
   return (
-    <>
-      <HomeStage
-        events={upcoming.length ? upcoming : past.slice(0, 1)}
-        eventsLabel={upcoming.length ? "ADE 2026" : "Latest edition"}
+    <section className="mx-auto flex min-h-[calc(100svh-120px)] w-full max-w-[1400px] flex-col justify-between px-4 pt-[30px] md:px-8">
+      <Image
+        src="/brand/logos/closecall-wordmark.png"
+        alt="CloseCall"
+        width={1600}
+        height={171}
+        priority
+        className="h-[14px] w-auto self-start md:h-[17px]"
       />
-
-      <div className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
-        {/* Upcoming */}
-        {upcoming.length > 0 && (
-          <section className="border-t border-ash py-[76px]">
-            <div className="mb-[30px] flex items-end justify-between gap-4">
-              <h2 className="display text-[34px] md:text-[70px]">Coming up</h2>
-              <p className="label">ADE 2026</p>
-            </div>
-            <div className="grid gap-[19px]">
-              {upcoming.map((event) => (
-                <EventCard key={event.day + event.title} event={event} upcoming />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Artists */}
-        <section className="py-[76px]">
-          <p className="label mb-[30px]">Played at CloseCall</p>
-          <ul className="plus-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-            {artists.map((name) => (
-              <li key={name} className="flex aspect-[5/3] items-center justify-center p-3 text-center">
-                <span className="display text-[13px] leading-none md:text-[15px]">{name}</span>
-              </li>
-            ))}
-            <li className="flex aspect-[5/3] items-center justify-center">
-              <Image src="/brand/logos/closecall-diamond.png" alt="" width={1498} height={1488} className="h-[60%] w-auto" />
-            </li>
-          </ul>
-        </section>
-
-        {/* Events */}
-        <section className="py-[76px]">
-          <div className="mb-[30px] flex items-end justify-between gap-4">
-            <h2 className="display text-[34px] md:text-[70px]">Past events</h2>
-            <Link href="/events" className="pill">All events →</Link>
-          </div>
-          <div className="grid items-stretch gap-[19px] lg:grid-cols-2">
-            {past.map((event) => (
-              <EventCard key={event.day + event.title} event={event} />
-            ))}
-          </div>
-        </section>
-
-        {/* Sign-off */}
-        <section className="py-[76px]">
-          <Image src="/brand/logos/closecall-wordmark-fuzzy.png" alt="CloseCall" width={1600} height={193} className="h-auto w-full" />
-        </section>
+      <div className="py-[76px]">
+        <h1 className="display text-[clamp(1.4rem,7vw,103px)]">
+          Website in
+          <br />
+          development
+        </h1>
+        <p className="mt-[30px] text-[clamp(1.2rem,2.4vw,28px)] leading-tight">Expected launch January 2027</p>
       </div>
-    </>
+      <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="label self-start underline-offset-4 hover:underline">
+        Follow @itsaclosecall for news ↗
+      </a>
+    </section>
   );
 }
