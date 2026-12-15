@@ -7,6 +7,8 @@ import { navLinks } from "@/data/nav";
 
 export default function SiteNav() {
   const pathname = usePathname();
+  // Holding page: the homepage shows "in development" without the menu until launch (January 2027).
+  if (pathname === "/") return null;
   // On the homepage the nav floats over the full-screen stage.
   const position = pathname === "/" ? "absolute inset-x-0 top-0" : "relative";
 
