@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // /partners serves the standalone web copy of the Kingsday 2027 partner deck (public/partners/index.html).
+  // Standalone web copies of decks, served from public/<folder>/index.html:
+  // /partners = Kingsday 2027 partner deck, /CCRecordspitchdeck = CC Sounds pitch deck for producers.
   async rewrites() {
-    return [{ source: "/partners", destination: "/partners/index.html" }];
+    return [
+      { source: "/partners", destination: "/partners/index.html" },
+      { source: "/CCRecordspitchdeck", destination: "/CCRecordspitchdeck/index.html" },
+    ];
   },
 };
 
